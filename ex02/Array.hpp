@@ -39,8 +39,10 @@ class Array
 			std::cout << "Copy constructor with " << size << "elements" << std::endl;
 		};
 		Array&	operator=(const Array& other) {
-			if (this->tab != NULL)
+			if (this->tab != NULL) {
 				delete[] tab;
+				tab = NULL;
+			}
 			tab = new T[other.size];
 			size = other.size;
 			for (size_t i = 0; i < size; i++)
@@ -49,8 +51,10 @@ class Array
 			return (*this);
 		};
 		~Array() {
-			if (tab != NULL)
+			if (tab != NULL) {
 				delete[] tab;
+				tab = NULL;
+			}
 			std::cout << "Array destroyed..." << std::endl;
 		};
 		
@@ -59,6 +63,13 @@ class Array
 				throw	std::exception();
 			return (tab[idx]);
 		};
+
+		const T&	operator[](size_t idx) const {
+			if (idx >= size)
+				throw	std::exception();
+			return (tab[idx]);
+		};
+
 		size_t	getSize() const {
 			return size;
 		}

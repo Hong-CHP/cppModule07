@@ -12,27 +12,20 @@
 
 #include "iter.hpp"
 
-void	func(const int& a)
+template <typename T>
+void	func(T& a)
 {
 	std::cout << a + 10 << std::endl;
 }
 
-void	func(const char& a)
-{
-	std::cout << static_cast<char>(a - 32);
-}
-
-void	func(const double& a)
-{
-	std::cout << a + 0.1 << std::endl;
-}
-
 int main(void) {
 	int arr[5] = {1, 2, 3, 4, 5};
-	::iter(arr, 5, func);
-	char a[]= "hello world";
-	::iter(a, 5, func);
-	std::cout << std::endl;
-	const double array[] = {10.0, 20.0, 30.0};
-	::iter(array, 3, func);
+	const int marr[5] = {10, 20, 30, 40, 50};
+	::iter(arr, 5, func<int>);
+	::iter(marr, 5, func<const int>);
+	// char a[]= "hello world";
+	// ::iter(a, 5, func);
+	// std::cout << std::endl;
+	// const double array[] = {10.0, 20.0, 30.0};
+	// ::iter(array, 3, func);
 }
